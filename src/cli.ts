@@ -1,12 +1,21 @@
 import { randomUUID } from "node:crypto";
+import { createInterface } from "node:readline/promises";
 import { CheckpointStore } from "./state/checkpoints.js";
 import { startRepositoryScan, resumeRepositoryScan } from "./run-scan.js";
 import { createNightOwlProvider } from "./model.js";
+import { loadModelConfig } from "./config.js";
 import agentJson from "../omega.agent.json" with { type: "json" };
 import type { AgentSpec } from "@future-agi/omega-core";
 import { inspectRepository } from "./repository/inspect.js";
 import { runApprovedChecks } from "./maintenance/checks.js";
 import { buildMaintenanceReport } from "./maintenance/report.js";
+import {
+  analyzeContextWithProvider,
+  prepareModelContext,
+  requestModelContentConsent,
+  runConsentGatedModelAnalysis
+} from "./maintenance/model-analysis.js";
+import type { ModelAnalysisSummary } from "./maintenance/types.js";
 
 const [command, ...args] = process.argv.slice(2);
 try {
@@ -14,7 +23,7 @@ try {
   else if (command === "resume") await resume(args);
   else if (command === "model-smoke") await modelSmoke();
   else if (command === "maintain") await maintain(args);
-  else throw new Error("Usage: scan --repo <path> | resume --run <id> | model-smoke | maintain --repo <path> [--checks test,typecheck,scaffold]");
+  else throw new Error("Usage: scan --repo <path> | resume --run <id> | model-smoke | maintain --repo <path> [--checks test,typecheck,scaffold] [--analyze-with-model]");
 } catch (error) {
   console.error(error instanceof Error ? error.message : "NightOwl command failed.");
   process.exitCode = 1;
@@ -43,7 +52,51 @@ async function maintain(args: string[]): Promise<void> {
   const requestedChecks = option(args, "--checks")?.split(",").map((name) => name.trim()).filter(Boolean) ?? [];
   const inspection = await inspectRepository(repositoryPath);
   const checks = await runApprovedChecks(inspection.scan.repositoryPath, requestedChecks);
-  console.log(JSON.stringify(buildMaintenanceReport(inspection, checks), null, 2));
+  let modelAnalysis: ModelAnalysisSummary | undefined;
+  if (args.includes("--analyze-with-model")) {
+    let modelConfig: ReturnType<typeof loadModelConfig> | undefined;
+    try {
+      modelConfig = loadModelConfig();
+    } catch {
+      modelAnalysis = { status: "failed", provider: "nightowl", filePaths: [], payloadBytes: 0, detail: "configuration_unavailable" };
+    }
+    if (modelConfig) {
+      const context = await prepareModelContext(inspection.scan.repositoryPath, undefined, [modelConfig.apiKey]);
+      modelAnalysis = await runConsentGatedModelAnalysis(
+        context,
+        async () => requestExternalContentConsent(context, modelConfig),
+        async (approvedContext) => {
+          const provider = createNightOwlProvider();
+          return analyzeContextWithProvider(approvedContext, provider, agentJson as AgentSpec, modelConfig.apiKey);
+        },
+        [modelConfig.apiKey]
+      );
+    }
+  }
+  console.log(JSON.stringify(buildMaintenanceReport(inspection, checks, undefined, modelAnalysis), null, 2));
+}
+
+async function requestExternalContentConsent(
+  context: Awaited<ReturnType<typeof prepareModelContext>>,
+  config: ReturnType<typeof loadModelConfig>
+): Promise<boolean> {
+  const interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  const endpoint = new URL(config.baseUrl).origin;
+  const model = config.model.replace(/[\x00-\x1f\x7f]/g, "?");
+  let readline: ReturnType<typeof createInterface> | undefined;
+  try {
+    return await requestModelContentConsent(context, { endpoint, model }, {
+      interactive,
+      write: (text) => { if (interactive) process.stdout.write(text); },
+      ask: async (question) => {
+        if (!interactive) return "";
+        readline = createInterface({ input: process.stdin, output: process.stdout });
+        return readline.question(question);
+      }
+    });
+  } finally {
+    readline?.close();
+  }
 }
 
 async function modelSmoke(): Promise<void> {

@@ -1,9 +1,10 @@
-import type { MaintenanceCheckResult, MaintenanceFinding, MaintenanceReport, RepositoryInspection } from "./types.js";
+import type { MaintenanceCheckResult, MaintenanceFinding, MaintenanceReport, ModelAnalysisSummary, RepositoryInspection } from "./types.js";
 
 export function buildMaintenanceReport(
   inspection: RepositoryInspection,
   checks: readonly MaintenanceCheckResult[],
-  generatedAt = new Date().toISOString()
+  generatedAt = new Date().toISOString(),
+  modelAnalysis?: ModelAnalysisSummary
 ): MaintenanceReport {
   const failedCheckFindings: MaintenanceFinding[] = checks
     .filter((check) => !check.passed)
@@ -30,6 +31,7 @@ export function buildMaintenanceReport(
       filesSkipped: inspection.filesSkipped
     },
     checks,
-    findings: [...inspection.findings, ...failedCheckFindings]
+    findings: [...inspection.findings, ...failedCheckFindings],
+    ...(modelAnalysis ? { modelAnalysis } : {})
   };
 }

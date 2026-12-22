@@ -20,24 +20,53 @@ const excludedDirectories = new Set([
 const sensitiveNamePart = /(?:^|[._-])(?:secret|secrets|credential|credentials|token|password|private[-_]?key)(?:$|[._-])/i;
 const markerPattern = /^\s*(?:\/\/|\/\*|\*|#)\s*(TODO|FIXME)\b/i;
 
+export interface InspectedSourceFile {
+  readonly path: string;
+  readonly content: string;
+}
+
+export interface SourceFileCollection {
+  readonly scan: ReturnType<typeof scanRepository>;
+  readonly files: readonly InspectedSourceFile[];
+  readonly filesSkipped: number;
+}
+
 export async function inspectRepository(
   repositoryPath: string,
   gitRead?: GitRead,
   limits: InspectionLimits = {}
 ): Promise<RepositoryInspection> {
+  const collection = await collectRepositorySourceFiles(repositoryPath, gitRead, limits);
+  const findings: MaintenanceFinding[] = [];
+  const maxFindings = positiveLimit(limits.maxFindings, 200);
+  for (const file of collection.files) {
+    collectMarkerFindings(file.path, file.content, findings, maxFindings);
+    if (findings.length >= maxFindings) break;
+  }
+  return {
+    scan: collection.scan,
+    sourceFilesInspected: collection.files.length,
+    filesSkipped: collection.filesSkipped,
+    findings
+  };
+}
+
+export async function collectRepositorySourceFiles(
+  repositoryPath: string,
+  gitRead?: GitRead,
+  limits: InspectionLimits = {}
+): Promise<SourceFileCollection> {
   const scan = scanRepository(repositoryPath, gitRead);
   const root = await realpath(scan.repositoryPath);
   const maxFiles = positiveLimit(limits.maxFiles, 500);
   const maxFileBytes = positiveLimit(limits.maxFileBytes, 128 * 1024);
   const maxTotalBytes = positiveLimit(limits.maxTotalBytes, 2 * 1024 * 1024);
-  const maxFindings = positiveLimit(limits.maxFindings, 200);
-  const findings: MaintenanceFinding[] = [];
-  let sourceFilesInspected = 0;
+  const files: InspectedSourceFile[] = [];
   let filesSkipped = 0;
   let totalBytes = 0;
 
   for (const relativePath of scan.files) {
-    if (sourceFilesInspected >= maxFiles || findings.length >= maxFindings) {
+    if (files.length >= maxFiles) {
       filesSkipped += 1;
       continue;
     }
@@ -77,16 +106,13 @@ export async function inspectRepository(
         continue;
       }
       totalBytes += content.byteLength;
-      const source = new TextDecoder("utf-8", { fatal: true }).decode(content);
-      sourceFilesInspected += 1;
-      collectMarkerFindings(relativePath.replaceAll("\\", "/"), source, findings, maxFindings);
+      files.push({ path: relativePath.replaceAll("\\", "/"), content: new TextDecoder("utf-8", { fatal: true }).decode(content) });
     } catch {
       // Unreadable, changing, or non-UTF-8 files are skipped without surfacing their contents.
       filesSkipped += 1;
     }
   }
-
-  return { scan, sourceFilesInspected, filesSkipped, findings };
+  return { scan, files, filesSkipped };
 }
 
 function safeRelativeSegments(value: string): string[] | undefined {

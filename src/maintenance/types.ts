@@ -28,6 +28,15 @@ export interface MaintenanceCheckResult {
   readonly outputTruncated: boolean;
 }
 
+export interface ModelAnalysisSummary {
+  readonly status: "not_approved" | "completed" | "failed";
+  readonly provider: "nightowl";
+  readonly filePaths: readonly string[];
+  readonly payloadBytes: number;
+  readonly analysis?: string;
+  readonly detail?: "configuration_unavailable" | "provider_failed";
+}
+
 export interface MaintenanceReport {
   readonly schemaVersion: 1;
   readonly generatedAt: string;
@@ -43,4 +52,5 @@ export interface MaintenanceReport {
   };
   readonly checks: readonly MaintenanceCheckResult[];
   readonly findings: readonly MaintenanceFinding[];
+  readonly modelAnalysis?: ModelAnalysisSummary;
 }
