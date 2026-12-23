@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "runId": "bdf171c8-e975-4375-b5df-7078e1b81973",
+  "repositoryPath": "C:\\Users\\toons\\my-night-shift",
+  "startTime": "2026-12-23T15:09:44.154Z",
+  "durationMs": 21600000,
+  "intervalMs": 900000,
+  "checks": [
+    "test",
+    "typecheck",
+    "scaffold"
+  ],
+  "status": "completed",
+  "recovered": false,
+  "cycles": [
+    {
+      "number": 1,
+      "startedAt": "2026-12-23T15:09:44.171Z",
+      "finishedAt": "2026-12-23T15:09:49.951Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.9592ms)\n✔ invalid checkpoint is rejected and not overwritten (7.4558ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (16.8268ms)\n✔ checkpoint refuses path-like run IDs (0.3884ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.9609ms)\n✔ model config rejects credentials embedded in base URL (0.3042ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (21.4237ms)\n✔ repository inspection skips a symlink that points outside the repository (8.3153ms)\n✔ repository inspection rejects invalid limits (3.296ms)\n✔ only named approved checks resolve to fixed local Node commands (2.956ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0125ms)\n✔ report distinguishes observed findings and approved check failures (0.4829ms)\n✔ common token and private-key output forms are redacted (0.2127ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (20.4601ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5825ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4181ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4802ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2848ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.5275ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2171ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.354ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (31.9567ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (19.514ms)\n✔ overnight rejects malformed persisted state fields and cycles (22.4007ms)\n✔ child-process interruption resumes only the unfinished cycle (154.4854ms)\n✔ overnight rejects invalid durations and intervals (0.3578ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.5464ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.2903ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3370.3046\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "startedAt": "2026-12-23T15:24:49.955Z",
+      "finishedAt": "2026-12-23T15:24:56.347Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (26.5305ms)\n✔ invalid checkpoint is rejected and not overwritten (9.0608ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (14.3424ms)\n✔ checkpoint refuses path-like run IDs (0.4556ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.7402ms)\n✔ model config rejects credentials embedded in base URL (1.0926ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (21.3933ms)\n✔ repository inspection skips a symlink that points outside the repository (6.958ms)\n✔ repository inspection rejects invalid limits (3.0951ms)\n✔ only named approved checks resolve to fixed local Node commands (2.9199ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.3385ms)\n✔ report distinguishes observed findings and approved check failures (0.9513ms)\n✔ common token and private-key output forms are redacted (0.277ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (21.1053ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5044ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.5185ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4283ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2969ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1428ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.1989ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4519ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (38.7051ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (26.1233ms)\n✔ overnight rejects malformed persisted state fields and cycles (27.6456ms)\n✔ child-process interruption resumes only the unfinished cycle (181.3711ms)\n✔ overnight rejects invalid durations and intervals (0.3978ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.4332ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3484ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3963.3921\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "startedAt": "2026-12-23T15:39:56.339Z",
+      "finishedAt": "2026-12-23T15:40:02.006Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.5649ms)\n✔ invalid checkpoint is rejected and not overwritten (7.033ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (13.6966ms)\n✔ checkpoint refuses path-like run IDs (0.3874ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.8228ms)\n✔ model config rejects credentials embedded in base URL (0.3798ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (16.9423ms)\n✔ repository inspection skips a symlink that points outside the repository (7.9583ms)\n✔ repository inspection rejects invalid limits (2.8644ms)\n✔ only named approved checks resolve to fixed local Node commands (2.5369ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9157ms)\n✔ report distinguishes observed findings and approved check failures (0.3902ms)\n✔ common token and private-key output forms are redacted (0.1646ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (17.4098ms)\n✔ model consent defaults closed and declines without invoking analysis (0.4989ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3682ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.3774ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2725ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0815ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2862ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4352ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (36.4976ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (24.6326ms)\n✔ overnight rejects malformed persisted state fields and cycles (26.8335ms)\n✔ child-process interruption resumes only the unfinished cycle (177.5202ms)\n✔ overnight rejects invalid durations and intervals (0.3438ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.4739ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3085ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3218.3278\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "startedAt": "2026-12-23T15:55:02.012Z",
+      "finishedAt": "2026-12-23T15:55:07.596Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.0426ms)\n✔ invalid checkpoint is rejected and not overwritten (7.1169ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (11.9199ms)\n✔ checkpoint refuses path-like run IDs (0.3365ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.8287ms)\n✔ model config rejects credentials embedded in base URL (0.2605ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (17.8773ms)\n✔ repository inspection skips a symlink that points outside the repository (7.1239ms)\n✔ repository inspection rejects invalid limits (2.4321ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8023ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1033ms)\n✔ report distinguishes observed findings and approved check failures (0.492ms)\n✔ common token and private-key output forms are redacted (0.231ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (18.8038ms)\n✔ model consent defaults closed and declines without invoking analysis (0.9203ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4488ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.477ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.4053ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0695ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2419ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4382ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (36.4739ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (23.8619ms)\n✔ overnight rejects malformed persisted state fields and cycles (25.1953ms)\n✔ child-process interruption resumes only the unfinished cycle (190.4626ms)\n✔ overnight rejects invalid durations and intervals (0.546ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.1666ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3885ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3141.3417\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "startedAt": "2026-12-23T16:10:07.605Z",
+      "finishedAt": "2026-12-23T16:10:14.271Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (26.6031ms)\n✔ invalid checkpoint is rejected and not overwritten (8.9883ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (15.7785ms)\n✔ checkpoint refuses path-like run IDs (1.419ms)\n✔ model config requires an API key, HTTPS endpoint, and model (2.7492ms)\n✔ model config rejects credentials embedded in base URL (0.2952ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (20.5325ms)\n✔ repository inspection skips a symlink that points outside the repository (10.8754ms)\n✔ repository inspection rejects invalid limits (3.8066ms)\n✔ only named approved checks resolve to fixed local Node commands (3.354ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9803ms)\n✔ report distinguishes observed findings and approved check failures (0.4248ms)\n✔ common token and private-key output forms are redacted (0.2115ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (22.0136ms)\n✔ model consent defaults closed and declines without invoking analysis (0.4872ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4308ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4254ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3229ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0814ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.3402ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4833ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (33.3321ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (18.7269ms)\n✔ overnight rejects malformed persisted state fields and cycles (21.8028ms)\n✔ child-process interruption resumes only the unfinished cycle (168.2031ms)\n✔ overnight rejects invalid durations and intervals (0.332ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.7093ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4292ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3764.8363\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "startedAt": "2026-12-23T16:25:14.279Z",
+      "finishedAt": "2026-12-23T16:25:19.203Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (21.6757ms)\n✔ invalid checkpoint is rejected and not overwritten (6.7327ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.6739ms)\n✔ checkpoint refuses path-like run IDs (0.4016ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.6534ms)\n✔ model config rejects credentials embedded in base URL (0.2981ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (16.8576ms)\n✔ repository inspection skips a symlink that points outside the repository (7.1243ms)\n✔ repository inspection rejects invalid limits (1.7608ms)\n✔ only named approved checks resolve to fixed local Node commands (2.7766ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.8861ms)\n✔ report distinguishes observed findings and approved check failures (0.4071ms)\n✔ common token and private-key output forms are redacted (0.1827ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (17.3829ms)\n✔ model consent defaults closed and declines without invoking analysis (0.6798ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.5129ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4196ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3151ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0604ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2033ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4358ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (30.9544ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (20.0435ms)\n✔ overnight rejects malformed persisted state fields and cycles (22.5673ms)\n✔ child-process interruption resumes only the unfinished cycle (155.127ms)\n✔ overnight rejects invalid durations and intervals (0.3103ms)\n✔ scanner gathers Git and structure metadata without mutating commands (1.794ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3874ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2919.6325\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "startedAt": "2026-12-23T16:40:19.216Z",
+      "finishedAt": "2026-12-23T16:40:24.065Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (22.4906ms)\n✔ invalid checkpoint is rejected and not overwritten (8.1666ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (14.1397ms)\n✔ checkpoint refuses path-like run IDs (0.4371ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.8964ms)\n✔ model config rejects credentials embedded in base URL (0.2695ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (18.6145ms)\n✔ repository inspection skips a symlink that points outside the repository (8.1974ms)\n✔ repository inspection rejects invalid limits (2.3396ms)\n✔ only named approved checks resolve to fixed local Node commands (3.4283ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1619ms)\n✔ report distinguishes observed findings and approved check failures (0.4428ms)\n✔ common token and private-key output forms are redacted (0.1875ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (18.3116ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5151ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3792ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.3749ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3852ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1518ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2311ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.3945ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (34.435ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (20.719ms)\n✔ overnight rejects malformed persisted state fields and cycles (23.9886ms)\n✔ child-process interruption resumes only the unfinished cycle (171.0219ms)\n✔ overnight rejects invalid durations and intervals (0.3402ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.4587ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3338ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2877.4636\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "startedAt": "2026-12-23T16:55:24.078Z",
+      "finishedAt": "2026-12-23T16:55:28.960Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.9233ms)\n✔ invalid checkpoint is rejected and not overwritten (7.6357ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.1253ms)\n✔ checkpoint refuses path-like run IDs (0.3874ms)\n✔ model config requires an API key, HTTPS endpoint, and model (1.7785ms)\n✔ model config rejects credentials embedded in base URL (0.2721ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (17.2282ms)\n✔ repository inspection skips a symlink that points outside the repository (7.4916ms)\n✔ repository inspection rejects invalid limits (2.1083ms)\n✔ only named approved checks resolve to fixed local Node commands (3.0915ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1734ms)\n✔ report distinguishes observed findings and approved check failures (0.4632ms)\n✔ common token and private-key output forms are redacted (0.2236ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (22.6918ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5912ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4425ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.5075ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3312ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.2669ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2235ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.3748ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (34.459ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (21.2989ms)\n✔ overnight rejects malformed persisted state fields and cycles (28.2726ms)\n✔ child-process interruption resumes only the unfinished cycle (166.1089ms)\n✔ overnight rejects invalid durations and intervals (0.313ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.747ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3931ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2881.553\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "startedAt": "2026-12-23T17:10:28.967Z",
+      "finishedAt": "2026-12-23T17:10:35.404Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (18.3679ms)\n✔ invalid checkpoint is rejected and not overwritten (10.0572ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.2384ms)\n✔ checkpoint refuses path-like run IDs (0.4145ms)\n✔ model config requires an API key, HTTPS endpoint, and model (2.6709ms)\n✔ model config rejects credentials embedded in base URL (0.3691ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (19.1622ms)\n✔ repository inspection skips a symlink that points outside the repository (10.0986ms)\n✔ repository inspection rejects invalid limits (2.8321ms)\n✔ only named approved checks resolve to fixed local Node commands (4.4746ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9549ms)\n✔ report distinguishes observed findings and approved check failures (0.4492ms)\n✔ common token and private-key output forms are redacted (0.218ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (21.5588ms)\n✔ model consent defaults closed and declines without invoking analysis (0.6321ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4202ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.536ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.4985ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.4027ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2296ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.613ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (35.3177ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (23.9787ms)\n✔ overnight rejects malformed persisted state fields and cycles (25.8713ms)\n✔ child-process interruption resumes only the unfinished cycle (176.6262ms)\n✔ overnight rejects invalid durations and intervals (0.3249ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.1391ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4287ms)\nℹ tests 28\nℹ suites 0\nℹ pass 28\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3673.9717\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "startedAt": "2026-12-23T17:25:35.408Z",
+      "finishedAt": "2026-12-23T17:25:40.277Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (18.4489ms)\n✔ invalid checkpoint is rejected and not overwritten (7.7727ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (13.6569ms)\n✔ checkpoint refuses path-like run IDs (0.4275ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (0.9518ms)\n✔ model config accepts HTTP IPv4 loopback (0.1668ms)\n✔ model config accepts HTTP IPv6 loopback (0.1142ms)\n✔ model config rejects HTTP for non-loopback hosts (0.3308ms)\n✔ model config continues to accept HTTPS endpoints (0.1179ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.1304ms)\n✔ model config continues to require all model settings (0.1036ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (17.0208ms)\n✔ repository inspection skips a symlink that points outside the repository (10.6858ms)\n✔ repository inspection rejects invalid limits (2.1011ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8378ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9837ms)\n✔ report distinguishes observed findings and approved check failures (0.6589ms)\n✔ common token and private-key output forms are redacted (0.3357ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (18.601ms)\n✔ model consent defaults closed and declines without invoking analysis (0.552ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.8226ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4874ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3067ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.2123ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2303ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4286ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (32.5538ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (21.2783ms)\n✔ overnight rejects malformed persisted state fields and cycles (22.313ms)\n✔ child-process interruption resumes only the unfinished cycle (159.368ms)\n✔ overnight rejects invalid durations and intervals (0.3399ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.1136ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3825ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2814.6875\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "startedAt": "2026-12-23T17:40:40.283Z",
+      "finishedAt": "2026-12-23T17:40:45.814Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (19.4221ms)\n✔ invalid checkpoint is rejected and not overwritten (8.0054ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (14.4039ms)\n✔ checkpoint refuses path-like run IDs (0.4581ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.7162ms)\n✔ model config accepts HTTP IPv4 loopback (0.2924ms)\n✔ model config accepts HTTP IPv6 loopback (0.2361ms)\n✔ model config rejects HTTP for non-loopback hosts (0.6095ms)\n✔ model config continues to accept HTTPS endpoints (0.2155ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.262ms)\n✔ model config continues to require all model settings (0.2118ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (18.5545ms)\n✔ repository inspection skips a symlink that points outside the repository (7.4468ms)\n✔ repository inspection rejects invalid limits (2.685ms)\n✔ only named approved checks resolve to fixed local Node commands (3.0406ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.7834ms)\n✔ report distinguishes observed findings and approved check failures (0.4594ms)\n✔ common token and private-key output forms are redacted (0.201ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (19.9193ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5418ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4008ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.434ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3055ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.104ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2372ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4696ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (35.236ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (24.1606ms)\n✔ overnight rejects malformed persisted state fields and cycles (27.187ms)\n✔ child-process interruption resumes only the unfinished cycle (166.5437ms)\n✔ overnight rejects invalid durations and intervals (0.321ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.44ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4007ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3077.8632\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "startedAt": "2026-12-23T17:55:45.820Z",
+      "finishedAt": "2026-12-23T17:55:50.658Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (19.273ms)\n✔ invalid checkpoint is rejected and not overwritten (7.3924ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (11.3847ms)\n✔ checkpoint refuses path-like run IDs (0.4356ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.0212ms)\n✔ model config accepts HTTP IPv4 loopback (0.2618ms)\n✔ model config accepts HTTP IPv6 loopback (0.2606ms)\n✔ model config rejects HTTP for non-loopback hosts (0.4072ms)\n✔ model config continues to accept HTTPS endpoints (0.1715ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.2287ms)\n✔ model config continues to require all model settings (0.185ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (17.2843ms)\n✔ repository inspection skips a symlink that points outside the repository (6.6391ms)\n✔ repository inspection rejects invalid limits (2.0676ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8613ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1941ms)\n✔ report distinguishes observed findings and approved check failures (0.5536ms)\n✔ common token and private-key output forms are redacted (0.212ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (17.7192ms)\n✔ model consent defaults closed and declines without invoking analysis (0.361ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.2677ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.2957ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2032ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1982ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2391ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4451ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (30.5077ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (19.6654ms)\n✔ overnight rejects malformed persisted state fields and cycles (23.0028ms)\n✔ child-process interruption resumes only the unfinished cycle (158.1911ms)\n✔ overnight rejects invalid durations and intervals (0.3265ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.0734ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3299ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2854.0451\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "startedAt": "2026-12-23T18:10:50.663Z",
+      "finishedAt": "2026-12-23T18:10:56.258Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (19.3325ms)\n✔ invalid checkpoint is rejected and not overwritten (8.0524ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (14.4506ms)\n✔ checkpoint refuses path-like run IDs (0.4189ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.228ms)\n✔ model config accepts HTTP IPv4 loopback (0.2145ms)\n✔ model config accepts HTTP IPv6 loopback (0.1653ms)\n✔ model config rejects HTTP for non-loopback hosts (0.5325ms)\n✔ model config continues to accept HTTPS endpoints (0.1654ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.183ms)\n✔ model config continues to require all model settings (0.1244ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (18.5323ms)\n✔ repository inspection skips a symlink that points outside the repository (11.6328ms)\n✔ repository inspection rejects invalid limits (2.8184ms)\n✔ only named approved checks resolve to fixed local Node commands (3.1309ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.8727ms)\n✔ report distinguishes observed findings and approved check failures (0.628ms)\n✔ common token and private-key output forms are redacted (0.307ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (18.8352ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5148ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4848ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4439ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2632ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1487ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2478ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4937ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (34.0508ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (25.7027ms)\n✔ overnight rejects malformed persisted state fields and cycles (26.6571ms)\n✔ child-process interruption resumes only the unfinished cycle (185.7732ms)\n✔ overnight rejects invalid durations and intervals (0.3616ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.1415ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3802ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3276.0789\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "startedAt": "2026-12-23T18:25:56.276Z",
+      "finishedAt": "2026-12-23T18:26:01.995Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (27.04ms)\n✔ invalid checkpoint is rejected and not overwritten (8.9902ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (15.062ms)\n✔ checkpoint refuses path-like run IDs (0.4999ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.8015ms)\n✔ model config accepts HTTP IPv4 loopback (0.2392ms)\n✔ model config accepts HTTP IPv6 loopback (0.3149ms)\n✔ model config rejects HTTP for non-loopback hosts (0.7456ms)\n✔ model config continues to accept HTTPS endpoints (0.2501ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.285ms)\n✔ model config continues to require all model settings (0.191ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (19.807ms)\n✔ repository inspection skips a symlink that points outside the repository (8.82ms)\n✔ repository inspection rejects invalid limits (2.8662ms)\n✔ only named approved checks resolve to fixed local Node commands (3.1236ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0712ms)\n✔ report distinguishes observed findings and approved check failures (1.0155ms)\n✔ common token and private-key output forms are redacted (0.2762ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (22.4154ms)\n✔ model consent defaults closed and declines without invoking analysis (0.8941ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4915ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.5228ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3952ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1076ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.3052ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.9452ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (42.7366ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (30.1381ms)\n✔ overnight rejects malformed persisted state fields and cycles (29.621ms)\n✔ child-process interruption resumes only the unfinished cycle (171.1233ms)\n✔ overnight rejects invalid durations and intervals (0.4317ms)\n✔ scanner gathers Git and structure metadata without mutating commands (2.549ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.6156ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3271.1472\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "startedAt": "2026-12-23T18:41:02.010Z",
+      "finishedAt": "2026-12-23T18:41:07.507Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (17.0407ms)\n✔ invalid checkpoint is rejected and not overwritten (6.1279ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (11.6465ms)\n✔ checkpoint refuses path-like run IDs (0.3775ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.7536ms)\n✔ model config accepts HTTP IPv4 loopback (0.3183ms)\n✔ model config accepts HTTP IPv6 loopback (0.2644ms)\n✔ model config rejects HTTP for non-loopback hosts (0.6131ms)\n✔ model config continues to accept HTTPS endpoints (0.2284ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.2481ms)\n✔ model config continues to require all model settings (0.1949ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (29.8418ms)\n✔ repository inspection skips a symlink that points outside the repository (6.6019ms)\n✔ repository inspection rejects invalid limits (1.9553ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8499ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9228ms)\n✔ report distinguishes observed findings and approved check failures (0.4006ms)\n✔ common token and private-key output forms are redacted (0.1514ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (30.8657ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5566ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4611ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4742ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3127ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.9857ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2362ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.5641ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (43.4819ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (29.2913ms)\n✔ overnight rejects malformed persisted state fields and cycles (37.4857ms)\n✔ child-process interruption resumes only the unfinished cycle (187.7621ms)\n✔ overnight rejects invalid durations and intervals (0.3427ms)\n✔ scanner gathers Git and structure metadata without mutating commands (17.2265ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.451ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3149.7541\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "startedAt": "2026-12-23T18:56:07.527Z",
+      "finishedAt": "2026-12-23T18:56:20.193Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": false,
+          "exitCode": 1,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (16.6016ms)\n✔ invalid checkpoint is rejected and not overwritten (5.3909ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (11.411ms)\n✔ checkpoint refuses path-like run IDs (0.4713ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.0633ms)\n✔ model config accepts HTTP IPv4 loopback (0.2361ms)\n✔ model config accepts HTTP IPv6 loopback (0.2967ms)\n✔ model config rejects HTTP for non-loopback hosts (0.7462ms)\n✔ model config continues to accept HTTPS endpoints (0.2098ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.2413ms)\n✔ model config continues to require all model settings (0.1932ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (25.6164ms)\n✔ repository inspection skips a symlink that points outside the repository (7.9508ms)\n✔ repository inspection rejects invalid limits (2.8313ms)\n✔ only named approved checks resolve to fixed local Node commands (2.9362ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0683ms)\n✔ report distinguishes observed findings and approved check failures (0.4819ms)\n✔ common token and private-key output forms are redacted (0.1545ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (28.7738ms)\n✔ model consent defaults closed and declines without invoking analysis (0.6198ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4347ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4098ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.445ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0989ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2222ms)\n✔ provider uses explicitly configured API key and does not serialize it (2.4121ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (38.528ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (28.8367ms)\n✔ overnight rejects malformed persisted state fields and cycles (32.3816ms)\n✖ child-process interruption resumes only the unfinished cycle (10015.4074ms)\n✔ overnight rejects invalid durations and intervals (1.515ms)\n✔ scanner gathers Git and structure metadata without mutating commands (13.8198ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3874ms)\nℹ tests 33\nℹ suites 0\nℹ pass 32\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10337.6949\n\n✖ failing tests:\n\ntest at test\\overnight.test.ts:1:4778\n✖ child-process interruption resumes only the unfinished cycle (10015.4074ms)\n  AssertionError [ERR_ASSERTION]: child should persist one completed and one active cycle (exit=1)\n  \n  false !== true\n  \n      at TestContext.<anonymous> (C:\\Users\\toons\\my-night-shift\\test\\overnight.test.ts:151:12)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "startedAt": "2026-12-23T19:11:20.210Z",
+      "finishedAt": "2026-12-23T19:11:32.558Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": false,
+          "exitCode": 1,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (18.6543ms)\n✔ invalid checkpoint is rejected and not overwritten (7.2365ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (13.0165ms)\n✔ checkpoint refuses path-like run IDs (0.405ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.4114ms)\n✔ model config accepts HTTP IPv4 loopback (0.2589ms)\n✔ model config accepts HTTP IPv6 loopback (0.2447ms)\n✔ model config rejects HTTP for non-loopback hosts (0.5727ms)\n✔ model config continues to accept HTTPS endpoints (0.1343ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.3356ms)\n✔ model config continues to require all model settings (0.145ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (29.4314ms)\n✔ repository inspection skips a symlink that points outside the repository (7.9206ms)\n✔ repository inspection rejects invalid limits (35.3602ms)\n✔ only named approved checks resolve to fixed local Node commands (2.5156ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0541ms)\n✔ report distinguishes observed findings and approved check failures (0.4403ms)\n✔ common token and private-key output forms are redacted (0.2047ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (60.5839ms)\n✔ model consent defaults closed and declines without invoking analysis (0.3682ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.2613ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.2821ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.1982ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.4526ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.216ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.5008ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (31.3445ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (20.1033ms)\n✔ overnight rejects malformed persisted state fields and cycles (22.1558ms)\n✖ child-process interruption resumes only the unfinished cycle (10011.6875ms)\n✔ overnight rejects invalid durations and intervals (1.4111ms)\n✔ scanner gathers Git and structure metadata without mutating commands (9.9695ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.396ms)\nℹ tests 33\nℹ suites 0\nℹ pass 32\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10335.0777\n\n✖ failing tests:\n\ntest at test\\overnight.test.ts:1:4778\n✖ child-process interruption resumes only the unfinished cycle (10011.6875ms)\n  AssertionError [ERR_ASSERTION]: child should persist one completed and one active cycle (exit=1)\n  \n  false !== true\n  \n      at TestContext.<anonymous> (C:\\Users\\toons\\my-night-shift\\test\\overnight.test.ts:151:12)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "startedAt": "2026-12-23T19:26:32.575Z",
+      "finishedAt": "2026-12-23T19:26:38.020Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.011ms)\n✔ invalid checkpoint is rejected and not overwritten (7.6065ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.8956ms)\n✔ checkpoint refuses path-like run IDs (0.4201ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.4262ms)\n✔ model config accepts HTTP IPv4 loopback (0.2344ms)\n✔ model config accepts HTTP IPv6 loopback (0.2014ms)\n✔ model config rejects HTTP for non-loopback hosts (0.6607ms)\n✔ model config continues to accept HTTPS endpoints (0.3003ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.3038ms)\n✔ model config continues to require all model settings (0.2959ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (33.6563ms)\n✔ repository inspection skips a symlink that points outside the repository (6.9585ms)\n✔ repository inspection rejects invalid limits (1.9299ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8599ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9827ms)\n✔ report distinguishes observed findings and approved check failures (0.6909ms)\n✔ common token and private-key output forms are redacted (0.3445ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (30.497ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5104ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3919ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.401ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2408ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1181ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2143ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4528ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (35.2078ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (23.3448ms)\n✔ overnight rejects malformed persisted state fields and cycles (25.7065ms)\n✔ child-process interruption resumes only the unfinished cycle (174.9063ms)\n✔ overnight rejects invalid durations and intervals (0.3742ms)\n✔ scanner gathers Git and structure metadata without mutating commands (13.7538ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3872ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3047.0334\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "startedAt": "2026-12-23T19:41:38.031Z",
+      "finishedAt": "2026-12-23T19:41:43.547Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.5776ms)\n✔ invalid checkpoint is rejected and not overwritten (6.9299ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (78.66ms)\n✔ checkpoint refuses path-like run IDs (0.3547ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.3418ms)\n✔ model config accepts HTTP IPv4 loopback (0.2434ms)\n✔ model config accepts HTTP IPv6 loopback (0.2407ms)\n✔ model config rejects HTTP for non-loopback hosts (0.6293ms)\n✔ model config continues to accept HTTPS endpoints (0.235ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.484ms)\n✔ model config continues to require all model settings (0.2224ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (31.7284ms)\n✔ repository inspection skips a symlink that points outside the repository (6.6188ms)\n✔ repository inspection rejects invalid limits (1.9685ms)\n✔ only named approved checks resolve to fixed local Node commands (2.5744ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0389ms)\n✔ report distinguishes observed findings and approved check failures (0.418ms)\n✔ common token and private-key output forms are redacted (0.4863ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (28.7968ms)\n✔ model consent defaults closed and declines without invoking analysis (0.6104ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.7004ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4589ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.2667ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0762ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2225ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4604ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (70.7973ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (23.6826ms)\n✔ overnight rejects malformed persisted state fields and cycles (27.9075ms)\n✔ child-process interruption resumes only the unfinished cycle (172.6011ms)\n✔ overnight rejects invalid durations and intervals (0.3605ms)\n✔ scanner gathers Git and structure metadata without mutating commands (13.2496ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3827ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3141.4456\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "startedAt": "2026-12-23T19:56:43.564Z",
+      "finishedAt": "2026-12-23T19:56:48.569Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (23.9485ms)\n✔ invalid checkpoint is rejected and not overwritten (7.3927ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (13.8618ms)\n✔ checkpoint refuses path-like run IDs (0.5002ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.8133ms)\n✔ model config accepts HTTP IPv4 loopback (0.2263ms)\n✔ model config accepts HTTP IPv6 loopback (0.2358ms)\n✔ model config rejects HTTP for non-loopback hosts (0.6441ms)\n✔ model config continues to accept HTTPS endpoints (0.2222ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.262ms)\n✔ model config continues to require all model settings (0.2273ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (30.9282ms)\n✔ repository inspection skips a symlink that points outside the repository (8.8449ms)\n✔ repository inspection rejects invalid limits (2.116ms)\n✔ only named approved checks resolve to fixed local Node commands (3.1383ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.8896ms)\n✔ report distinguishes observed findings and approved check failures (0.5009ms)\n✔ common token and private-key output forms are redacted (0.1961ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (31.4144ms)\n✔ model consent defaults closed and declines without invoking analysis (0.6144ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3332ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4591ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.4339ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.2825ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2013ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4296ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (32.2396ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (20.4699ms)\n✔ overnight rejects malformed persisted state fields and cycles (22.7204ms)\n✔ child-process interruption resumes only the unfinished cycle (154.6376ms)\n✔ overnight rejects invalid durations and intervals (0.3575ms)\n✔ scanner gathers Git and structure metadata without mutating commands (11.692ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.3125ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2916.5841\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "startedAt": "2026-12-23T20:11:48.589Z",
+      "finishedAt": "2026-12-23T20:11:54.912Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (19.6275ms)\n✔ invalid checkpoint is rejected and not overwritten (6.6949ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (13.4511ms)\n✔ checkpoint refuses path-like run IDs (0.3785ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.0657ms)\n✔ model config accepts HTTP IPv4 loopback (0.2394ms)\n✔ model config accepts HTTP IPv6 loopback (0.1948ms)\n✔ model config rejects HTTP for non-loopback hosts (0.4725ms)\n✔ model config continues to accept HTTPS endpoints (0.1402ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.211ms)\n✔ model config continues to require all model settings (0.1724ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (31.424ms)\n✔ repository inspection skips a symlink that points outside the repository (7.0915ms)\n✔ repository inspection rejects invalid limits (2.7531ms)\n✔ only named approved checks resolve to fixed local Node commands (2.7999ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1843ms)\n✔ report distinguishes observed findings and approved check failures (0.6315ms)\n✔ common token and private-key output forms are redacted (0.2268ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (32.4696ms)\n✔ model consent defaults closed and declines without invoking analysis (0.47ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3982ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4155ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3714ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0256ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.3175ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.5223ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (37.3769ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (24.7441ms)\n✔ overnight rejects malformed persisted state fields and cycles (27.6072ms)\n✔ child-process interruption resumes only the unfinished cycle (193.1884ms)\n✔ overnight rejects invalid durations and intervals (0.6626ms)\n✔ scanner gathers Git and structure metadata without mutating commands (15.3127ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4496ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3698.0927\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "startedAt": "2026-12-23T20:26:54.925Z",
+      "finishedAt": "2026-12-23T20:27:00.353Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (19.6085ms)\n✔ invalid checkpoint is rejected and not overwritten (7.7023ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.7734ms)\n✔ checkpoint refuses path-like run IDs (0.5182ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.0922ms)\n✔ model config accepts HTTP IPv4 loopback (0.1973ms)\n✔ model config accepts HTTP IPv6 loopback (0.2398ms)\n✔ model config rejects HTTP for non-loopback hosts (0.5022ms)\n✔ model config continues to accept HTTPS endpoints (0.1749ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.2165ms)\n✔ model config continues to require all model settings (0.1987ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (30.6514ms)\n✔ repository inspection skips a symlink that points outside the repository (7.3351ms)\n✔ repository inspection rejects invalid limits (2.2246ms)\n✔ only named approved checks resolve to fixed local Node commands (2.8256ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.1054ms)\n✔ report distinguishes observed findings and approved check failures (0.5906ms)\n✔ common token and private-key output forms are redacted (0.2208ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (33.7225ms)\n✔ model consent defaults closed and declines without invoking analysis (0.4708ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4626ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4089ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3003ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.0437ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2656ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.4644ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (36.2558ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (25.5247ms)\n✔ overnight rejects malformed persisted state fields and cycles (28.6345ms)\n✔ child-process interruption resumes only the unfinished cycle (187.0523ms)\n✔ overnight rejects invalid durations and intervals (0.449ms)\n✔ scanner gathers Git and structure metadata without mutating commands (15.872ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4305ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3118.9311\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "startedAt": "2026-12-23T20:42:00.365Z",
+      "finishedAt": "2026-12-23T20:42:05.781Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (20.0635ms)\n✔ invalid checkpoint is rejected and not overwritten (6.3548ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (11.8255ms)\n✔ checkpoint refuses path-like run IDs (0.413ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.3924ms)\n✔ model config accepts HTTP IPv4 loopback (0.3185ms)\n✔ model config accepts HTTP IPv6 loopback (0.2236ms)\n✔ model config rejects HTTP for non-loopback hosts (0.5759ms)\n✔ model config continues to accept HTTPS endpoints (0.2388ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.2296ms)\n✔ model config continues to require all model settings (0.1984ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (32.1321ms)\n✔ repository inspection skips a symlink that points outside the repository (6.8065ms)\n✔ repository inspection rejects invalid limits (1.918ms)\n✔ only named approved checks resolve to fixed local Node commands (2.1067ms)\n✔ approved check results are bounded and redact credentials before entering reports (0.9376ms)\n✔ report distinguishes observed findings and approved check failures (0.4154ms)\n✔ common token and private-key output forms are redacted (0.206ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (31.3275ms)\n✔ model consent defaults closed and declines without invoking analysis (0.4036ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.4134ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4108ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3078ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.1625ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2059ms)\n✔ provider uses explicitly configured API key and does not serialize it (1.5666ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (35.7939ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (24.3106ms)\n✔ overnight rejects malformed persisted state fields and cycles (26.6322ms)\n✔ child-process interruption resumes only the unfinished cycle (179.1925ms)\n✔ overnight rejects invalid durations and intervals (0.5147ms)\n✔ scanner gathers Git and structure metadata without mutating commands (16.4244ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.4431ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3080.7358\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "startedAt": "2026-12-23T20:57:05.795Z",
+      "finishedAt": "2026-12-23T20:57:11.450Z",
+      "checks": [
+        {
+          "name": "test",
+          "passed": true,
+          "exitCode": 0,
+          "output": "✔ checkpoint survives reload and resumes from recorded pending work after simulated crash (21.7996ms)\n✔ invalid checkpoint is rejected and not overwritten (8.3213ms)\n✔ scan checkpoint is written before work and resumes after simulated interruption (12.2792ms)\n✔ checkpoint refuses path-like run IDs (0.3534ms)\n✔ model config accepts HTTP localhost for a local Ollama endpoint (1.5893ms)\n✔ model config accepts HTTP IPv4 loopback (0.2702ms)\n✔ model config accepts HTTP IPv6 loopback (0.2323ms)\n✔ model config rejects HTTP for non-loopback hosts (0.637ms)\n✔ model config continues to accept HTTPS endpoints (0.2199ms)\n✔ model config rejects credentials embedded in HTTPS or loopback HTTP URLs (0.1904ms)\n✔ model config continues to require all model settings (0.1714ms)\n✔ repository inspection skips sensitive, generated, escaped, and oversized files without exposing source (32.6584ms)\n✔ repository inspection skips a symlink that points outside the repository (6.9616ms)\n✔ repository inspection rejects invalid limits (2.8113ms)\n✔ only named approved checks resolve to fixed local Node commands (2.6544ms)\n✔ approved check results are bounded and redact credentials before entering reports (1.0797ms)\n✔ report distinguishes observed findings and approved check failures (0.4823ms)\n✔ common token and private-key output forms are redacted (0.2244ms)\n✔ model context is bounded and excludes sensitive files and exact API-key values (30.0284ms)\n✔ model consent defaults closed and declines without invoking analysis (0.5066ms)\n✔ consent preview identifies provider and exact bounded file set without source text (0.3882ms)\n✔ approved analysis uses no tools and redacts exact API-key values from request and response (0.4162ms)\n✔ approved callback runs only after explicit consent and analysis output is redacted (0.3342ms)\n✔ model smoke diagnostic reports only the numeric status and omits fake secrets (1.5824ms)\n✔ model smoke diagnostic omits invalid status and does not display errorType (0.2627ms)\n✔ provider uses explicitly configured API key and does not serialize it (2.0149ms)\n✔ overnight executes multiple offline approved-check cycles and writes a morning report (38.0928ms)\n✔ overnight resumes after an interrupted cycle without repeating completed cycles (26.0552ms)\n✔ overnight rejects malformed persisted state fields and cycles (28.8151ms)\n✔ child-process interruption resumes only the unfinished cycle (194.6408ms)\n✔ overnight rejects invalid durations and intervals (0.4589ms)\n✔ scanner gathers Git and structure metadata without mutating commands (15.7934ms)\n✔ scanner command policy rejects every mutating or unapproved Git operation (0.426ms)\nℹ tests 33\nℹ suites 0\nℹ pass 33\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3201.3232\n",
+          "outputTruncated": false
+        },
+        {
+          "name": "typecheck",
+          "passed": true,
+          "exitCode": 0,
+          "output": "",
+          "outputTruncated": false
+        },
+        {
+          "name": "scaffold",
+          "passed": true,
+          "exitCode": 0,
+          "output": "No blocking scaffold tool markers found.\n",
+          "outputTruncated": false
+        }
+      ]
+    }
+  ],
+  "finishTime": "2026-12-23T21:09:44.158Z"
+}
