@@ -17,6 +17,8 @@ import {
   runConsentGatedModelAnalysis
 } from "./maintenance/model-analysis.js";
 import type { ModelAnalysisSummary } from "./maintenance/types.js";
+import { resumeOvernight, runOvernight } from "./overnight.js";
+import type { ApprovedCheckName } from "./maintenance/types.js";
 
 const [command, ...args] = process.argv.slice(2);
 try {
@@ -24,7 +26,8 @@ try {
   else if (command === "resume") await resume(args);
   else if (command === "model-smoke") await modelSmoke();
   else if (command === "maintain") await maintain(args);
-  else throw new Error("Usage: scan --repo <path> | resume --run <id> | model-smoke | maintain --repo <path> [--checks test,typecheck,scaffold] [--analyze-with-model]");
+  else if (command === "overnight") await overnight(args);
+  else throw new Error("Usage: scan --repo <path> | resume --run <id> | model-smoke | maintain --repo <path> [--checks test,typecheck,scaffold] [--analyze-with-model] | overnight --repo <path> [--duration-ms <n>] [--interval-ms <n>] [--checks test,typecheck,scaffold] [--short] | overnight --run <id>");
 } catch (error) {
   console.error(error instanceof Error ? error.message : "NightOwl command failed.");
   process.exitCode = 1;
@@ -75,6 +78,31 @@ async function maintain(args: string[]): Promise<void> {
     }
   }
   console.log(JSON.stringify(buildMaintenanceReport(inspection, checks, undefined, modelAnalysis), null, 2));
+}
+
+async function overnight(args: string[]): Promise<void> {
+  const store = new CheckpointStore();
+  const runId = option(args, "--run");
+  if (runId) {
+    const result = await resumeOvernight(store, runId);
+    console.log(JSON.stringify({ runId, status: result.status, completedCycles: result.cycles.length, recovered: result.recovered, report: `runs/${runId}/morning-report.md` }, null, 2));
+    return;
+  }
+  const repositoryPath = option(args, "--repo");
+  if (!repositoryPath) throw new Error("overnight requires --repo <path> or --run <id>.");
+  const short = args.includes("--short");
+  const durationMs = short ? 250 : parsePositiveInteger(option(args, "--duration-ms") ?? "21600000", "duration");
+  const intervalMs = short ? 50 : parsePositiveInteger(option(args, "--interval-ms") ?? "900000", "interval");
+  const checks = (option(args, "--checks") ?? "test,typecheck,scaffold").split(",").map((name) => name.trim()) as ApprovedCheckName[];
+  const result = await runOvernight(store, randomUUID(), repositoryPath, { durationMs, intervalMs, checks });
+  console.log(JSON.stringify({ runId: result.runId, status: result.status, completedCycles: result.cycles.length, recovered: result.recovered, report: `runs/${result.runId}/morning-report.md` }, null, 2));
+}
+
+function parsePositiveInteger(value: string, label: string): number {
+  if (!/^[0-9]+$/.test(value)) throw new Error(`Overnight ${label} must be a positive integer in milliseconds.`);
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < 1) throw new Error(`Overnight ${label} must be a positive safe integer in milliseconds.`);
+  return parsed;
 }
 
 async function requestExternalContentConsent(
