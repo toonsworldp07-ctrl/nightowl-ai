@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { realpathSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 export interface ScanResult {
@@ -27,21 +27,22 @@ const manifestNames = new Set([
 ]);
 const blockedGitArgs = new Set(["add", "checkout", "clean", "commit", "fetch", "merge", "reset", "restore", "stash", "switch", "worktree"]);
 
-const safeGitPath = process.platform === "win32"
-  ? "C:\\Program Files\\Git\\cmd;C:\\Windows\\System32;C:\\Windows"
-  : "/usr/bin:/bin";
+const gitExecutable = process.platform === "win32"
+  ? "C:\\Program Files\\Git\\cmd\\git.exe"
+  : "/usr/bin/git";
 
-const defaultGitRead: GitRead = (repositoryPath, args) => execFileSync("git", ["-C", repositoryPath, ...args], {
-  encoding: "utf8",
-  stdio: ["ignore", "pipe", "pipe"],
-  timeout: 15_000,
-  windowsHide: true,
-  env: {
-    ...process.env,
-    PATH: safeGitPath
+const defaultGitRead: GitRead = (repositoryPath, args) => {
+  if (!existsSync(gitExecutable)) {
+    throw new Error(`Git executable not found at trusted path: ${gitExecutable}`);
   }
-});
 
+  return execFileSync(gitExecutable, ["-C", repositoryPath, ...args], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    timeout: 15_000,
+    windowsHide: true
+  });
+};
 export function scanRepository(repositoryPath: string, gitRead: GitRead = defaultGitRead): ScanResult {
   const resolvedPath = realpathSync(repositoryPath);
   const head = gitRead(resolvedPath, ["rev-parse", "--verify", "HEAD"]).trim();
