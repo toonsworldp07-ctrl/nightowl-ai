@@ -63,9 +63,9 @@ export function scanRepository(repositoryPath: string, gitRead: GitRead = defaul
     head,
     status,
     files: tracked,
-    languages: [...languages].sort(),
-    manifests: manifests.sort(),
-    directories: [...directories].sort()
+    languages: [...languages].sort((a, b) => a.localeCompare(b)),
+    manifests: manifests.sort((a, b) => a.localeCompare(b)),
+    directories: [...directories].sort((a, b) => a.localeCompare(b))
   };
 }
 

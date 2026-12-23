@@ -27,7 +27,12 @@ export function loadModelConfig(environment: Environment = process.env): NightOw
     throw new Error("OMEGA_MODEL_BASE_URL must use HTTPS unless it is an HTTP loopback URL (localhost, 127.0.0.1, or ::1).");
   }
 
-  return { apiKey, baseUrl: baseUrl.replace(/\/+$/, ""), model };
+  let normalizedBaseUrl = baseUrl;
+while (normalizedBaseUrl.endsWith("/")) {
+  normalizedBaseUrl = normalizedBaseUrl.slice(0, -1);
+}
+
+return { apiKey, baseUrl: normalizedBaseUrl, model };
 }
 
 function required(environment: Environment, name: string): string {
