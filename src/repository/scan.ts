@@ -27,11 +27,19 @@ const manifestNames = new Set([
 ]);
 const blockedGitArgs = new Set(["add", "checkout", "clean", "commit", "fetch", "merge", "reset", "restore", "stash", "switch", "worktree"]);
 
+const safeGitPath = process.platform === "win32"
+  ? "C:\\Program Files\\Git\\cmd;C:\\Windows\\System32;C:\\Windows"
+  : "/usr/bin:/bin";
+
 const defaultGitRead: GitRead = (repositoryPath, args) => execFileSync("git", ["-C", repositoryPath, ...args], {
   encoding: "utf8",
   stdio: ["ignore", "pipe", "pipe"],
   timeout: 15_000,
-  windowsHide: true
+  windowsHide: true,
+  env: {
+    ...process.env,
+    PATH: safeGitPath
+  }
 });
 
 export function scanRepository(repositoryPath: string, gitRead: GitRead = defaultGitRead): ScanResult {
