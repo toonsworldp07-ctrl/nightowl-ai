@@ -17,11 +17,14 @@ export function loadModelConfig(environment: Environment = process.env): NightOw
   } catch {
     throw new Error("OMEGA_MODEL_BASE_URL must be a valid HTTPS URL.");
   }
-  if (parsedBaseUrl.protocol !== "https:") {
-    throw new Error("OMEGA_MODEL_BASE_URL must use HTTPS.");
-  }
   if (parsedBaseUrl.username || parsedBaseUrl.password) {
     throw new Error("OMEGA_MODEL_BASE_URL must not contain embedded credentials.");
+  }
+  const hostname = parsedBaseUrl.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  const isLoopbackHttp = parsedBaseUrl.protocol === "http:" &&
+    ["localhost", "127.0.0.1", "::1"].includes(hostname);
+  if (parsedBaseUrl.protocol !== "https:" && !isLoopbackHttp) {
+    throw new Error("OMEGA_MODEL_BASE_URL must use HTTPS unless it is an HTTP loopback URL (localhost, 127.0.0.1, or ::1).");
   }
 
   return { apiKey, baseUrl: baseUrl.replace(/\/+$/, ""), model };
