@@ -4,6 +4,7 @@ import { CheckpointStore } from "./state/checkpoints.js";
 import { startRepositoryScan, resumeRepositoryScan } from "./run-scan.js";
 import { createNightOwlProvider } from "./model.js";
 import { loadModelConfig } from "./config.js";
+import { modelSmokeFailureDiagnostic } from "./model-smoke-diagnostic.js";
 import agentJson from "../omega.agent.json" with { type: "json" };
 import type { AgentSpec } from "@future-agi/omega-core";
 import { inspectRepository } from "./repository/inspect.js";
@@ -109,8 +110,8 @@ async function modelSmoke(): Promise<void> {
       modalities: ["text"]
     });
     console.log(JSON.stringify({ provider: provider.id, model: provider.requestModel, responseReceived: Boolean(response) }));
-  } catch {
-    throw new Error("Model smoke failed; provider diagnostics withheld to protect credentials.");
+  } catch (error) {
+    throw new Error(modelSmokeFailureDiagnostic(error));
   }
 }
 
